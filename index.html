@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Аренда квартир в Сочи — SochiHomes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar__inner">
+        <div class="brand">SochiHomes</div>
+        <nav class="topbar__menu">
+          <a href="#">Купить</a>
+          <a href="#" class="active">Снять</a>
+          <a href="#">Новостройки</a>
+          <a href="#">Агенты</a>
+        </nav>
+        <button class="btn btn--ghost">Войти</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="container">
+        <h1>Квартиры в аренду в Сочи</h1>
+        <p>Подборка объявлений в центре, у моря и в районах с удобной инфраструктурой.</p>
+        <form class="search-panel" id="search-form">
+          <label>
+            Район
+            <select id="district">
+              <option value="all">Все районы</option>
+              <option value="Центральный">Центральный</option>
+              <option value="Адлер">Адлер</option>
+              <option value="Хоста">Хоста</option>
+              <option value="Красная Поляна">Красная Поляна</option>
+            </select>
+          </label>
+          <label>
+            Макс. цена (₽/мес)
+            <select id="max-price">
+              <option value="999999">Любая</option>
+              <option value="50000">до 50 000</option>
+              <option value="80000">до 80 000</option>
+              <option value="120000">до 120 000</option>
+              <option value="180000">до 180 000</option>
+            </select>
+          </label>
+          <label>
+            Комнаты
+            <select id="beds">
+              <option value="0">Любые</option>
+              <option value="1">1+</option>
+              <option value="2">2+</option>
+              <option value="3">3+</option>
+            </select>
+          </label>
+          <button class="btn" type="submit">Показать варианты</button>
+        </form>
+      </div>
+    </section>
+
+    <main class="container layout">
+      <aside class="filters">
+        <h2>Фильтры</h2>
+        <div class="filter-box">
+          <p>Тип жилья</p>
+          <label><input type="checkbox" checked /> Квартира</label>
+          <label><input type="checkbox" checked /> Апартаменты</label>
+          <label><input type="checkbox" /> Пентхаус</label>
+        </div>
+        <div class="filter-box">
+          <p>Удобства</p>
+          <label><input type="checkbox" checked /> Кондиционер</label>
+          <label><input type="checkbox" checked /> Рядом море</label>
+          <label><input type="checkbox" /> Паркинг</label>
+        </div>
+      </aside>
+
+      <section class="results">
+        <div class="results__top">
+          <h2 id="results-title">Найдено 8 вариантов</h2>
+          <select>
+            <option>Сначала новые</option>
+            <option>Сначала дешевле</option>
+            <option>Сначала дороже</option>
+          </select>
+        </div>
+        <div class="cards" id="cards"></div>
+      </section>
+    </main>
+
+    <template id="card-template">
+      <article class="card">
+        <img class="card__img" alt="" />
+        <div class="card__body">
+          <p class="card__price"></p>
+          <h3 class="card__title"></h3>
+          <p class="card__meta"></p>
+          <p class="card__desc"></p>
+          <div class="card__footer">
+            <span class="tag"></span>
+            <button class="btn btn--ghost">Связаться</button>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
